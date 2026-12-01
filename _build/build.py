@@ -91,13 +91,13 @@ def phero(crumb, h1, lead):
 
 def equipe(h2='Quem treina você', intro=True):
     T=[("Nicolas Diaz","Fundador e proprietário","nicolas.webp","Nicolas Diaz, fundador do NDZ Exclusive Training",""),
-       ("Willian","Personal trainer","","","Profissional de Educação Física desde 2007, especialista em hipertrofia e emagrecimento, com 15 anos de experiência em treinamento resistido."),
+       ("Willian","Personal trainer","willian.webp","Willian, personal trainer da equipe NDZ","Profissional de Educação Física desde 2007, especialista em hipertrofia e emagrecimento, com 15 anos de experiência em treinamento resistido."),
        ("João","Professor de Educação Física","joao.webp","Professor João, equipe NDZ","Graduado em Educação Física, pós-graduado em Fisiologia do Esporte, Treinamento e Performance. Instrutor de Muay Thai."),
        ("Katiane","Professora de Educação Física","katiane.webp","Professora Katiane, equipe NDZ","Especialista em treinamento feminino e emagrecimento sustentável, com certificações em treinamento funcional e avaliação física."),
        ("Henrique","Professor de Educação Física","henrique.webp","Professor Henrique, equipe NDZ","Acadêmico de Educação Física, com experiência em treinamento funcional e resistido.")]
     cards=""
     for n,r,f,alt,b in T:
-        img=(f'<img src="/assets/img/equipe/{f}" alt="{alt}" width="200" height="200" loading="lazy">' if f else f'<span class="ini" aria-hidden="true">{n[0]}</span>')
+        img=(f'<img src="/assets/img/equipe/{f}" alt="{alt}" width="128" height="128" loading="lazy">' if f else f'<span class="ini" aria-hidden="true">{n[0]}</span>')
         bio=f'<p>{b}</p>' if b else ''
         cards+=f'<div class="card team rv"><div class="avatar">{img}</div><h3>{n}</h3><span class="role">{r}</span>{bio}</div>'
     return f'<section style="background:var(--bg-2);border-block:1px solid var(--line)"><div class="wrap"><div class="head rv"><span class="eyebrow">Equipe</span><h2>{h2}</h2></div><div class="grid team-grid">{cards}</div></div></section>\n'
@@ -128,7 +128,7 @@ def mod_cards(n=5):
     out = ""
     for num,t,ic,img,d,lst in MODS[:n]:
         li = "".join(f"<li>{x}</li>" for x in lst)
-        out += f'<article class="card mod rv">{photo(img,"Treino de "+t.lower()+" no NDZ Exclusive Training")}<div class="body"><span class="num">{num}</span><h3>{t}</h3><p>{d}</p><ul class="chk">{li}</ul></div></article>'
+        out += f'<article class="card mod rv"><div class="body"><span class="num">{num}</span><h3>{t}</h3><p>{d}</p><ul class="chk">{li}</ul></div></article>'
     return out
 
 # ---------------- HOME ----------------
