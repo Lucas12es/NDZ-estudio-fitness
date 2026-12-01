@@ -90,11 +90,11 @@ def phero(crumb, h1, lead):
     return f'<section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Início</a> / {crumb}</div><h1>{h1}</h1><p class="lead">{lead}</p></div></section>'
 
 def equipe(h2='Quem treina você', intro=True):
-    T=[("Nicolas Diaz","Fundador e proprietário","nicolas.webp","Nicolas Diaz, fundador do NDZ Exclusive Training",""),
-       ("Willian","Personal trainer","willian.webp","Willian, personal trainer da equipe NDZ","Profissional de Educação Física desde 2007, especialista em hipertrofia e emagrecimento, com 15 anos de experiência em treinamento resistido."),
-       ("João","Professor de Educação Física","joao.webp","Professor João, equipe NDZ","Graduado em Educação Física, pós-graduado em Fisiologia do Esporte, Treinamento e Performance. Instrutor de Muay Thai."),
-       ("Katiane","Professora de Educação Física","katiane.webp","Professora Katiane, equipe NDZ","Especialista em treinamento feminino e emagrecimento sustentável, com certificações em treinamento funcional e avaliação física."),
-       ("Henrique","Professor de Educação Física","henrique.webp","Professor Henrique, equipe NDZ","Acadêmico de Educação Física, com experiência em treinamento funcional e resistido.")]
+    T=[("Nicolas Diaz","Fundador e proprietário","nicolas-v2.webp","Nicolas Diaz, fundador do NDZ Exclusive Training",""),
+       ("Willian","Personal trainer","willian-v2.webp","Willian, personal trainer da equipe NDZ","Profissional de Educação Física desde 2007, especialista em hipertrofia e emagrecimento, com 15 anos de experiência em treinamento resistido."),
+       ("João","Professor de Educação Física","joao-v2.webp","Professor João, equipe NDZ","Graduado em Educação Física, pós-graduado em Fisiologia do Esporte, Treinamento e Performance. Instrutor de Muay Thai."),
+       ("Katiane","Professora de Educação Física","katiane-v2.webp","Professora Katiane, equipe NDZ","Especialista em treinamento feminino e emagrecimento sustentável, com certificações em treinamento funcional e avaliação física."),
+       ("Henrique","Professor de Educação Física","henrique-v2.webp","Professor Henrique, equipe NDZ","Acadêmico de Educação Física, com experiência em treinamento funcional e resistido.")]
     cards=""
     for n,r,f,alt,b in T:
         img=(f'<img src="/assets/img/equipe/{f}" alt="{alt}" width="128" height="128" loading="lazy">' if f else f'<span class="ini" aria-hidden="true">{n[0]}</span>')
