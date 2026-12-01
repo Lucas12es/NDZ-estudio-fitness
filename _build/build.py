@@ -92,7 +92,7 @@ def phero(crumb, h1, lead):
 def equipe(h2='Quem treina você', intro=True):
     T=[("Nicolas Diaz","Fundador e proprietário","nicolas-v3.webp","Nicolas Diaz, fundador do NDZ Exclusive Training",""),
        ("Willian","Personal trainer","willian-v2.webp","Willian, personal trainer da equipe NDZ","Profissional de Educação Física desde 2007, especialista em hipertrofia e emagrecimento, com 15 anos de experiência em treinamento resistido."),
-       ("João","Professor de Educação Física","joao-v3.webp","Professor João, equipe NDZ","Graduado em Educação Física, pós-graduado em Fisiologia do Esporte, Treinamento e Performance. Instrutor de Muay Thai."),
+       ("João","Professor de Educação Física","joao-v4.jpg","Professor João, equipe NDZ","Graduado em Educação Física, pós-graduado em Fisiologia do Esporte, Treinamento e Performance. Instrutor de Muay Thai."),
        ("Katiane","Professora de Educação Física","katiane-v2.webp","Professora Katiane, equipe NDZ","Especialista em treinamento feminino e emagrecimento sustentável, com certificações em treinamento funcional e avaliação física."),
        ("Henrique","Professor de Educação Física","henrique-v2.webp","Professor Henrique, equipe NDZ","Acadêmico de Educação Física, com experiência em treinamento funcional e resistido.")]
     cards=""
