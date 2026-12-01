@@ -89,6 +89,19 @@ def page(path, title, desc, body, current=None, h1_schema="", ogimg="/assets/img
 def phero(crumb, h1, lead):
     return f'<section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Início</a> / {crumb}</div><h1>{h1}</h1><p class="lead">{lead}</p></div></section>'
 
+def equipe(h2='Quem treina você', intro=True):
+    T=[("Nicolas Diaz","Fundador e proprietário","nicolas.webp","Nicolas Diaz, fundador do NDZ Exclusive Training",""),
+       ("Willian","Personal trainer","","","Profissional de Educação Física desde 2007, especialista em hipertrofia e emagrecimento, com 15 anos de experiência em treinamento resistido."),
+       ("João","Professor de Educação Física","joao.webp","Professor João, equipe NDZ","Graduado em Educação Física, pós-graduado em Fisiologia do Esporte, Treinamento e Performance. Instrutor de Muay Thai."),
+       ("Katiane","Professora de Educação Física","katiane.webp","Professora Katiane, equipe NDZ","Especialista em treinamento feminino e emagrecimento sustentável, com certificações em treinamento funcional e avaliação física."),
+       ("Henrique","Professor de Educação Física","henrique.webp","Professor Henrique, equipe NDZ","Acadêmico de Educação Física, com experiência em treinamento funcional e resistido.")]
+    cards=""
+    for n,r,f,alt,b in T:
+        img=(f'<img src="/assets/img/equipe/{f}" alt="{alt}" width="200" height="200" loading="lazy">' if f else f'<span class="ini" aria-hidden="true">{n[0]}</span>')
+        bio=f'<p>{b}</p>' if b else ''
+        cards+=f'<div class="card team rv"><div class="avatar">{img}</div><h3>{n}</h3><span class="role">{r}</span>{bio}</div>'
+    return f'<section style="background:var(--bg-2);border-block:1px solid var(--line)"><div class="wrap"><div class="head rv"><span class="eyebrow">Equipe</span><h2>{h2}</h2></div><div class="grid team-grid">{cards}</div></div></section>\n'
+
 def band(t="Agende sua aula experimental", p="Venha conhecer o estúdio, conversar com o treinador e sentir como é ter um treino feito para você."):
     return f'<section><div class="wrap"><div class="band rv"><h2>{t}</h2><p>{p}</p><a class="btn btn-primary" data-wa href="https://wa.me/{WA}">{ICO["wa"]} Chamar no WhatsApp</a></div></div></section>'
 
@@ -142,30 +155,28 @@ home = f'''
 <section style="background:var(--bg-2);border-block:1px solid var(--line)"><div class="wrap"><div class="head rv"><span class="eyebrow">Modalidades</span><h2>Escolha como você quer <span class="hl">evoluir</span></h2></div>
 <div class="grid g3">{mod_cards(3)}</div>
 <p style="text-align:center;margin-top:40px"><a class="btn btn-ghost" href="/modalidades/">Ver todas, incluindo 60+ e Kids</a></p></div></section>
-<section><div class="wrap split"><div class="rv">{photo("sobre.webp","Equipe e alunos do NDZ Exclusive Training")}</div>
+<section><div class="wrap split solo">
 <div class="rv"><span class="eyebrow">O estúdio</span><h2>Treino com <span class="hl">método</span>, proximidade e resultado</h2>
 <p class="lead">Há 4 anos o NDZ Exclusive Training transforma a rotina de quem quer treinar com acompanhamento de verdade em Foz do Iguaçu.</p>
 <ul class="chk"><li>Acompanhamento de personal em todos os planos</li><li>Turmas para adultos, 60+ e crianças</li><li>Treino funcional, musculação e fight no mesmo lugar</li></ul>
 <p style="margin-top:28px"><a class="btn btn-primary" href="/sobre/">Conheça o estúdio</a></p></div></div></section>
 <section style="background:var(--bg-2);border-block:1px solid var(--line)"><div class="wrap"><div class="head rv"><span class="eyebrow">Como começar</span><h2>Do primeiro contato ao primeiro treino</h2></div>
 <div class="steps"><div class="step rv"><h3>Chame no WhatsApp</h3><p>Fale com a recepção e conte seu objetivo.</p></div><div class="step rv"><h3>Agende a experimental</h3><p>Escolha um horário e venha conhecer o estúdio.</p></div><div class="step rv"><h3>Treine com personal</h3><p>Sinta na prática a metodologia NDZ.</p></div><div class="step rv"><h3>Evolua com plano</h3><p>Escolha o plano ideal e siga com acompanhamento.</p></div></div></div></section>
-<section><div class="wrap"><div class="head rv"><span class="eyebrow">Galeria</span><h2>O NDZ em <span class="hl">movimento</span></h2></div>
-<div class="gal rv">{photo("hero-card.webp","Aluno do NDZ Exclusive Training")}{photo("sobre.webp","Comemoração de 4 anos do NDZ Exclusive Training")}{photo("hero.webp","NDZ Exclusive Training")}</div>
-<p style="text-align:center;margin-top:34px"><a class="btn btn-ghost" href="{IG}" target="_blank" rel="noopener">{ICO["ig"]} Mais no Instagram @ndzestudio</a></p></div></section>
 <section style="background:var(--bg-2);border-top:1px solid var(--line)"><div class="wrap" style="max-width:900px"><div class="head rv"><span class="eyebrow">Dúvidas frequentes</span><h2>Perguntas e respostas</h2></div>{faq()}</div></section>
+{equipe()}
 {band()}'''
 page("/","NDZ Exclusive Training | Estúdio Fitness com Personal em Foz do Iguaçu - PR","Estúdio fitness exclusivo em Foz do Iguaçu com personal incluso: treino funcional, musculação e personal fight. Agende sua aula experimental.",home,"/",schema())
 
 # ---------------- SOBRE ----------------
 sobre = phero("O Estúdio","Exclusividade que você <span class=\"hl\">sente</span> no treino","Conheça o NDZ Exclusive Training, o estúdio fitness de Foz do Iguaçu criado para quem quer atenção, método e resultado.") + f'''
-<section><div class="wrap split"><div class="rv">{photo("sobre.webp","Treinador e alunos no estúdio NDZ")}</div>
+<section><div class="wrap split solo">
 <div class="rv"><span class="eyebrow">Nossa história</span><h2>Mais de 4 anos transformando rotinas</h2>
 <p>O NDZ Exclusive Training nasceu da vontade de oferecer uma alternativa às academias convencionais: um estúdio onde cada aluno é conhecido pelo nome, tem seu treino planejado e conta com um profissional ao lado.</p>
 <p>Sob a condução do treinador Nicolas Diaz, o estúdio reúne treino funcional, musculação e personal fight, com turmas para diferentes idades e objetivos, do iniciante ao atleta.</p>
 <div class="stats"><div class="stat"><b>4</b><span>anos de estúdio</span></div><div class="stat"><b>5</b><span>modalidades</span></div><div class="stat"><b>100%</b><span>com personal</span></div></div></div></div></section>
 <section style="background:var(--bg-2);border-block:1px solid var(--line)"><div class="wrap"><div class="head rv"><span class="eyebrow">Nossos pilares</span><h2>O que guia cada aula</h2></div>
 <div class="grid g3"><div class="card rv"><div class="ico">{ICO["user"]}</div><h3>Atenção individual</h3><p>Seu treino é único. Acompanhamos técnica, evolução e objetivos de perto.</p></div><div class="card rv"><div class="ico">{ICO["target"]}</div><h3>Foco em resultado</h3><p>Planejamento e constância para transformar esforço em evolução real.</p></div><div class="card rv"><div class="ico">{ICO["heart"]}</div><h3>Acolhimento</h3><p>Um ambiente em que iniciantes, atletas, crianças e idosos se sentem em casa.</p></div></div></div></section>
-<section><div class="wrap"><div class="head rv"><span class="eyebrow">Galeria</span><h2>Dentro do estúdio</h2></div><div class="gal rv">{photo("hero-card.webp","Aluno do NDZ Exclusive Training")}{photo("sobre.webp","Comemoração de 4 anos do NDZ Exclusive Training")}{photo("hero.webp","NDZ Exclusive Training")}</div></div></section>
+{equipe()}
 {band()}'''
 page("/sobre/","Sobre o NDZ Exclusive Training | Estúdio Fitness em Foz do Iguaçu","Conheça o NDZ Exclusive Training: estúdio fitness exclusivo em Foz do Iguaçu com treino funcional, musculação, personal fight e personal incluso.",sobre,"/sobre/",schema())
 
