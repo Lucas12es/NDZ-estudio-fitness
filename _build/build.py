@@ -133,7 +133,7 @@ def mod_cards(n=5):
 
 # ---------------- HOME ----------------
 home = f'''
-<section class="hero"><div class="hero-bg"><img src="/assets/img/fotos/hero-v2.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
+<section class="hero"><div class="hero-bg"><img src="/assets/img/fotos/hero-v4.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
 <div class="wrap hero-grid"><div>
 <span class="eyebrow">Estúdio fitness exclusivo · Foz do Iguaçu</span>
 <h1>Seu treino é <span class="stroke">único.</span><br>Do iniciante ao <span class="hl">atleta.</span></h1>
@@ -141,7 +141,7 @@ home = f'''
 <div class="cta"><a class="btn btn-primary" data-wa href="https://wa.me/{WA}">{ICO["wa"]} Agendar aula experimental</a><a class="btn btn-ghost" href="/modalidades/">Ver modalidades</a></div>
 <div class="hero-pills"><span class="pill">Personal incluso</span><span class="pill">Treino funcional</span><span class="pill">Musculação</span><span class="pill">Personal fight</span></div>
 </div>
-<div class="hero-art rv"><div class="ph" style="position:absolute;inset:0"><img src="/assets/img/fotos/hero-card-v2.webp" alt="Nicolas Diaz, fundador do NDZ Exclusive Training, em Foz do Iguaçu" width="288" height="283"></div>
+<div class="hero-art rv"><div class="ph"><img src="/assets/img/fotos/hero-card-v4.webp" alt="Nicolas Diaz, fundador do NDZ Exclusive Training, em Foz do Iguaçu" width="592" height="610"></div>
 <div class="floating">Personal<br>incluso</div>
 <div class="tag"><b>4</b><span>anos de<br>estúdio</span></div></div>
 </div></section>
