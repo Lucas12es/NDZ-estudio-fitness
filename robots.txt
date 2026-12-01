@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ndz-estudio-fitness.pages.dev/sitemap.xml
